@@ -1,0 +1,304 @@
+/* Digital Twin Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-card {
+    background: linear-gradient(135deg, #1a2a33 0%, #2d3748 100%);
+    border-radius: 12px;
+    padding: 24px;
+    width: 95%;
+    height: 90%;
+    max-width: 1400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #fff;
+}
+
+.simulation-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.simulation-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.simulation-control label {
+    font-size: 0.875rem;
+    color: #a1a1aa;
+}
+
+.simulation-control select,
+.simulation-control input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: white;
+}
+
+.simulation-container {
+    flex: 1;
+    background: #0a0f1c;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#digitalWorld {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.simulation-stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.simulation-stat {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.simulation-stat-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #3b82f6;
+    margin-bottom: 4px;
+}
+
+.simulation-stat-label {
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.simulation-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Road and Vehicle Styles */
+.road {
+    position: absolute;
+    background: #4a5568;
+}
+
+.horizontal-road {
+    height: 40px;
+    width: 100%;
+}
+
+.vertical-road {
+    width: 40px;
+    height: 100%;
+}
+
+.junction-center {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #2d3748;
+    border-radius: 8px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    border: 2px solid #4a5568;
+}
+
+.vehicle {
+    position: absolute;
+    border-radius: 3px;
+    transition: transform 0.1s linear;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.car {
+    width: 25px;
+    height: 12px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.truck {
+    width: 35px;
+    height: 15px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.bike {
+    width: 18px;
+    height: 8px;
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.bus {
+    width: 30px;
+    height: 14px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.road-label {
+    position: absolute;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 3px 6px;
+    border-radius: 3px;
+    z-index: 10;
+}
+
+.traffic-light {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid white;
+    box-shadow: 0 0 5px currentColor;
+}
+
+.traffic-light.red {
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+}
+
+.traffic-light.green {
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.traffic-light.yellow {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+}
+
+/* Performance optimization */
+#digitalWorld {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Digital World Simulation Styles */
+.simulation-stat {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+
+.simulation-stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4299e1;
+    margin-bottom: 4px;
+}
+
+.simulation-stat-label {
+    font-size: 0.875rem;
+    color: #a1a1aa;
+}
+
+#digitalWorldContainer {
+    position: relative;
+    min-height: 500px;
+}
+
+/* Ensure modal is properly sized */
+.modal-overlay.active {
+    z-index: 10000;
+}
+
+.modal-card {
+    max-height: 90vh;
+    overflow-y: auto;
+}

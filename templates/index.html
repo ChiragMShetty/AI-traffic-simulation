@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TrafficVision Pro - AI-Powered Traffic Monitoring</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+
+<body>
+    <!-- Particle Background -->
+    <div class="particle-container" id="particleContainer"></div>
+
+    <div class="min-h-screen" style="position: relative; z-index: 1;">
+        <!-- ==================== LOGIN PAGE ==================== -->
+        <div id="loginPage" class="flex justify-center items-center min-h-screen p-4">
+            <div class="login-container p-10 w-full max-w-md animate-scaleIn">
+                <div class="text-center mb-10">
+                    <div class="mb-4 animate-float">
+                        <i class="fas fa-traffic-light text-6xl"
+                            style="background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                    </div>
+                    <h1 class="text-4xl font-bold mb-3 animate-fadeInDown">TrafficVision Pro</h1>
+                    <p class="text-secondary animate-fadeInUp delay-100">AI-Powered Traffic Monitoring Dashboard</p>
+                    <div
+                        class="mt-4 flex items-center justify-center gap-2 text-sm text-muted animate-fadeInUp delay-200">
+                        <div class="pulse-dot bg-success"></div>
+                        <span>System Online</span>
+                    </div>
+                </div>
+                <form id="loginForm" class="space-y-6">
+                    <div class="animate-fadeInUp delay-300">
+                        <label for="username" class="block text-sm font-semibold mb-2 text-secondary">Username</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-muted"></i>
+                            <input type="text" id="username" class="input-field pl-12" placeholder="Enter your username"
+                                required>
+                        </div>
+                    </div>
+                    <div class="animate-fadeInUp delay-400">
+                        <label for="password" class="block text-sm font-semibold mb-2 text-secondary">Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-muted"></i>
+                            <input type="password" id="password" class="input-field pl-12"
+                                placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="btn-primary w-full py-4 px-6 rounded-xl font-bold text-lg ripple-effect animate-fadeInUp delay-500">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Access Dashboard
+                    </button>
+                    <div id="loginError" class="error-message text-center hidden">
+                        <i class="fas fa-exclamation-circle mr-2"></i>
+                        Invalid credentials. Please try again.
+                    </div>
+                </form>
+                <div class="mt-8 text-center text-sm text-muted animate-fadeInUp delay-600">
+                    <p>Powered by YOLOv8 AI Detection</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN DASHBOARD ==================== -->
+        <div id="mainDashboard" class="hidden">
+            <!-- Header -->
+            <div class="nav-header px-6 py-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl animate-float">
+                            <i class="fas fa-traffic-light"
+                                style="background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-3xl font-bold">TrafficVision Pro</h1>
+                            <p class="text-secondary text-sm mt-1">Real-time AI Traffic Monitoring System</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="status-indicator status-low">
+                            <div class="pulse-dot bg-success"></div>
+                            <span class="font-semibold">System Online</span>
+                        </div>
+                        <div class="text-sm text-secondary flex items-center gap-2">
+                            <i class="fas fa-clock"></i>
+                            <span id="currentTime" class="font-mono"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-10">
+                <!-- Global Stats Section -->
+                <div class="glass-card p-8 enhanced-card animate-fadeInUp">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        Global Traffic Overview
+                    </h2>
+
+                    <div class="stats-grid mb-10">
+                        <div class="metric-card text-center hover-lift animate-scaleIn delay-100">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Total Vehicles Today</div>
+                            <div id="globalTotalVehicles" class="metric-value smooth-update">0</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-car"></i>
+                                <span>Live Count</span>
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift animate-scaleIn delay-200">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Busiest Junction</div>
+                            <div id="globalBusiestJunction" class="metric-value text-2xl smooth-update">N/A</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-trophy"></i>
+                                <span>Current Leader</span>
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift animate-scaleIn delay-300">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Peak Traffic Time</div>
+                            <div id="globalPeakTrafficTime" class="metric-value text-2xl smooth-update">N/A</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-clock"></i>
+                                <span>Today's Peak</span>
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift animate-scaleIn delay-400">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Avg. Traffic Level</div>
+                            <div id="globalAvgTrafficLevel" class="metric-value text-2xl smooth-update">N/A</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>System Average</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Charts -->
+                    <div class="analytics-section">
+                        <h3 class="flex items-center gap-2 mb-6">
+                            <i class="fas fa-chart-area text-accent-blue"></i>
+                            Traffic Analytics - Last 60 Minutes
+                        </h3>
+                        <div class="chart-grid">
+                            <div class="chart-container realtime-chart hover-lift">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                    <i class="fas fa-traffic-light text-accent-cyan"></i>
+                                    Junction Comparison - Real-time
+                                </h4>
+                                <div class="h-64">
+                                    <canvas id="junctionComparisonChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-container hover-lift">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                                    <i class="fas fa-clock text-accent-purple"></i>
+                                    Peak Time Analysis
+                                </h4>
+                                <div class="h-64">
+                                    <canvas id="peakTimeAnalysisChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container realtime-chart hover-lift">
+                        <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                            <i class="fas fa-chart-line text-accent-blue"></i>
+                            Traffic Trends - Last Hour
+                        </h3>
+                        <div class="h-80">
+                            <canvas id="trafficTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Junction Cards -->
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-exchange-alt"></i>
+                        Traffic Junctions
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Junction 1 Card -->
+                        <div class="glass-card junction-card p-8 enhanced-card animate-fadeInUp delay-100"
+                            onclick="openJunction(1)">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-bold flex items-center gap-3">
+                                    <i class="fas fa-road text-accent-blue text-3xl"></i>
+                                    Junction 1
+                                </h3>
+                                <div id="junction1TrafficStatus" class="status-indicator calculating">
+                                    <div class="pulse-dot"></div>
+                                    Calculating...
+                                </div>
+                            </div>
+
+                            <div class="thumbnail-video mb-6">
+                                <img src="/video_feed/junction/1/camera/0" alt="Junction 1 Live Feed"
+                                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDY0MCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMTIwIiBmaWxsPSIjMUEyQTMzIi8+Cjx0ZXh0IHg9IjMyMCIgeT0iNjAiIGZpbGw9IiNhMWExYWEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+SnVuY3Rpb24gMSBMaXZlIEZlZWQ8L3RleHQ+Cjwvc3ZnPgo='">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <div class="text-secondary text-sm mb-1 font-semibold">Average Vehicles</div>
+                                    <div id="junction1AvgObjects"
+                                        class="text-3xl font-bold text-accent-blue smooth-update">0</div>
+                                </div>
+                                <div>
+                                    <div class="text-secondary text-sm mb-1 font-semibold">Busiest Camera</div>
+                                    <div id="junction1BusiestCamera" class="text-xl font-semibold smooth-update">N/A
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="h-24 mb-6 realtime-chart">
+                                <canvas id="junction1MiniChart"></canvas>
+                            </div>
+
+                            <div
+                                class="text-center text-secondary text-sm flex items-center justify-center gap-2 hover-brighten transition-all">
+                                <span class="font-semibold">Click to view detailed analysis</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <!-- Junction 2 Card -->
+                        <div class="glass-card junction-card p-8 enhanced-card animate-fadeInUp delay-200"
+                            onclick="openJunction(2)">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-bold flex items-center gap-3">
+                                    <i class="fas fa-road text-accent-cyan text-3xl"></i>
+                                    Junction 2
+                                </h3>
+                                <div id="junction2TrafficStatus" class="status-indicator calculating">
+                                    <div class="pulse-dot"></div>
+                                    Calculating...
+                                </div>
+                            </div>
+
+                            <div class="thumbnail-video mb-6">
+                                <img src="/video_feed/junction/2/camera/0" alt="Junction 2 Live Feed"
+                                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDY0MCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMTIwIiBmaWxsPSIjMUEyQTMzIi8+Cjx0ZXh0IHg9IjMyMCIgeT0iNjAiIGZpbGw9IiNhMWExYWEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+SnVuY3Rpb24gMiBMaXZlIEZlZWQ8L3RleHQ+Cjwvc3ZnPgo='">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <div class="text-secondary text-sm mb-1 font-semibold">Average Vehicles</div>
+                                    <div id="junction2AvgObjects"
+                                        class="text-3xl font-bold text-accent-cyan smooth-update">0</div>
+                                </div>
+                                <div>
+                                    <div class="text-secondary text-sm mb-1 font-semibold">Busiest Camera</div>
+                                    <div id="junction2BusiestCamera" class="text-xl font-semibold smooth-update">N/A
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="h-24 mb-6 realtime-chart">
+                                <canvas id="junction2MiniChart"></canvas>
+                            </div>
+
+                            <div
+                                class="text-center text-secondary text-sm flex items-center justify-center gap-2 hover-brighten transition-all">
+                                <span class="font-semibold">Click to view detailed analysis</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== JUNCTION VIEW ==================== -->
+        <div id="junctionView" class="hidden">
+            <div class="nav-header px-6 py-5">
+                <div class="breadcrumb">
+                    <button class="btn-primary px-5 py-3 rounded-xl text-sm flex items-center gap-2 hover-lift"
+                        onclick="backToDashboard()">
+                        <i class="fas fa-arrow-left"></i>
+                        Dashboard
+                    </button>
+                    <span>/</span>
+                    <span id="junctionTitle" class="font-semibold">Junction</span>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-8">
+                <!-- Main Video and Stats -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="glass-card p-6 enhanced-card animate-fadeInUp">
+                            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-video text-accent-blue"></i>
+                                Main Feed - AI Detection
+                            </h3>
+                            <div class="video-container">
+                                <img id="junctionMainVideo" src="" alt="Live Feed">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="metric-card hover-lift animate-scaleIn delay-100">
+                            <div class="text-secondary text-sm mb-1 font-semibold">Total Vehicles</div>
+                            <div id="junctionTotalDetections" class="metric-value smooth-update">0</div>
+                        </div>
+                        <div class="metric-card hover-lift animate-scaleIn delay-200">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Traffic Status</div>
+                            <div id="junctionTrafficClassification" class="status-indicator calculating">
+                                <div class="pulse-dot"></div>
+                                Calculating...
+                            </div>
+                        </div>
+                        <div class="metric-card hover-lift animate-scaleIn delay-300">
+                            <div class="text-secondary text-sm mb-1 font-semibold">Busiest Camera</div>
+                            <div id="junctionBusiestCameraDetail" class="text-2xl font-bold smooth-update">N/A</div>
+                        </div>
+                        <div class="metric-card hover-lift animate-scaleIn delay-400">
+                            <div class="text-secondary text-sm mb-1 font-semibold">Avg. Vehicles/Min</div>
+                            <div id="junctionAvgDetectionsPerMin" class="metric-value smooth-update">0</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="metric-card hover-lift animate-scaleIn delay-500">
+                            <div class="text-secondary text-sm mb-3 font-semibold">Simulation & Reports</div>
+
+                            <button onclick="openSimulation()" id="digitalSimulationBtn"
+                                class="btn-primary w-full py-4 px-4 rounded-xl font-bold mb-3 flex items-center justify-center gap-2 ripple-effect">
+                                <i class="fas fa-play-circle"></i>
+                                Digital Simulation
+                            </button>
+
+                            <button onclick="downloadJunctionCSV()" id="downloadCSVBtn"
+                                class="btn-secondary w-full py-4 px-4 rounded-xl font-bold flex items-center justify-center gap-2 ripple-effect">
+                                <i class="fas fa-download"></i>
+                                Download CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="chart-container realtime-chart hover-lift animate-fadeInUp delay-100">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <i class="fas fa-chart-line text-accent-blue"></i>
+                            Detection Trends - Live
+                        </h3>
+                        <div class="h-72">
+                            <canvas id="junctionDetectionsTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container hover-lift animate-fadeInUp delay-200">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-accent-purple"></i>
+                            Traffic Distribution
+                        </h3>
+                        <div class="h-72">
+                            <canvas id="junctionTrafficDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camera Grid -->
+                <div>
+                    <h3 class="section-title">
+                        <i class="fas fa-camera"></i>
+                        Camera Feeds
+                    </h3>
+                    <div class="camera-grid" id="cameraCardsGrid">
+                        <!-- Camera cards will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CAMERA VIEW ==================== -->
+        <div id="cameraView" class="hidden">
+            <div class="nav-header px-6 py-5">
+                <div class="breadcrumb">
+                    <button class="btn-primary px-5 py-3 rounded-xl text-sm flex items-center gap-2 hover-lift"
+                        onclick="backToJunctionView()">
+                        <i class="fas fa-arrow-left"></i>
+                        Junction View
+                    </button>
+                    <span>/</span>
+                    <span id="cameraTitle" class="font-semibold">Camera</span>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-8">
+                <!-- Video Feeds -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="glass-card p-6 enhanced-card hover-lift animate-fadeInUp">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-video text-accent-cyan"></i>
+                            Live Feed (Raw)
+                        </h3>
+                        <div class="video-container">
+                            <img id="cameraRawVideo" src="" alt="Raw Live Feed">
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 enhanced-card hover-lift animate-fadeInUp delay-100">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-robot text-accent-purple"></i>
+                            AI Detection
+                        </h3>
+                        <div class="video-container">
+                            <img id="cameraAnnotatedVideo" src="" alt="AI Detection">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camera Stats -->
+                <div class="glass-card p-8 enhanced-card animate-fadeInUp delay-200">
+                    <h3 class="section-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Camera Analytics
+                    </h3>
+
+                    <div class="stats-grid mb-10">
+                        <div class="metric-card text-center hover-lift">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Current Vehicles</div>
+                            <div id="cameraCurrentObjects" class="metric-value smooth-update">0</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-eye"></i>
+                                <span>Visible Now</span>
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift">
+                            <div class="text-secondary text-sm mb-3 font-semibold">Traffic Status</div>
+                            <div id="cameraTrafficStatus" class="status-indicator calculating">
+                                <div class="pulse-dot"></div>
+                                Calculating...
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Peak Count</div>
+                            <div id="cameraPeakCount" class="metric-value smooth-update">0</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>Today's Peak</span>
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Avg. Per Minute</div>
+                            <div id="cameraAvgPerMinute" class="metric-value smooth-update">0</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Last Hour</span>
+                            </div>
+                        </div>
+                        <div class="metric-card text-center hover-lift">
+                            <div class="text-secondary text-sm mb-2 font-semibold">Total Vehicles</div>
+                            <div id="cameraTotalVehicleCount" class="metric-value smooth-update">0</div>
+                            <div class="text-xs text-muted mt-2 flex items-center justify-center gap-1">
+                                <i class="fas fa-list-ol"></i>
+                                <span>Unique Count</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Camera Analytics -->
+                    <div class="chart-grid">
+                        <div class="chart-container realtime-chart hover-lift">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-line text-accent-blue"></i>
+                                Detections Over Time
+                            </h3>
+                            <div class="h-64">
+                                <canvas id="cameraDetectionsOverTimeChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container hover-lift">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-pie text-accent-purple"></i>
+                                Traffic Distribution
+                            </h3>
+                            <div class="h-64">
+                                <canvas id="cameraTrafficDistributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hourly Analysis -->
+                    <div class="chart-container mt-8 hover-lift">
+                        <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-clock text-accent-cyan"></i>
+                            Hourly Traffic Analysis
+                        </h3>
+                        <div class="h-64">
+                            <canvas id="cameraHourlyAnalysisChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/junction.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+
+    <script>
+        // Particle Background Generator
+        function createParticles() {
+            const container = document.getElementById('particleContainer');
+            if (!container) return;
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize particles on page load
+        window.addEventListener('DOMContentLoaded', createParticles);
+
+        // Simulation opener
+        function openSimulation() {
+            const simulationUrl = "/static/simulation/index.html";
+            window.open(simulationUrl, '_blank');
+        }
+
+        // CSV download
+        function downloadJunctionCSV() {
+            const id = window.currentJunctionId;
+            if (!id) return alert("Junction ID not found!");
+            window.location.href = `/download_csv/junction/${id}`;
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            const timeElement = document.getElementById('currentTime');
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+
+</html>
